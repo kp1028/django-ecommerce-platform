@@ -1,0 +1,3 @@
+- Buyer: views products, uses cart
+- Vendor: accesses vendor dashboard
+- Users belong to Django Groups

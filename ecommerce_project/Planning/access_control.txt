@@ -1,0 +1,3 @@
+- Login required for dashboard
+- Vendor dashboard restricted to Vendors group
+- Navigation hides unauthorized links

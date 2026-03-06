@@ -1,0 +1,24 @@
+{% extends "ecommerce/base.html" %}
+
+{% block title %}Create Store{% endblock %}
+
+{% block content %}
+<h2>Create Store</h2>
+
+{% if message %}
+<p style="color: red;">{{ message }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Store Name:</label><br>
+    <input type="text" name="name"><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description"></textarea><br><br>
+
+    <button type="submit">Create Store</button>
+</form>
+
+{% endblock %}

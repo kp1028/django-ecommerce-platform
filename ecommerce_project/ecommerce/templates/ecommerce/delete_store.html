@@ -1,0 +1,16 @@
+{% extends "ecommerce/base.html" %}
+
+{% block title %}Delete Store{% endblock %}
+
+{% block content %}
+<h2>Delete Store</h2>
+
+<p>Are you sure you want to delete <strong>{{ store.name }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Delete</button>
+    <a class="btn btn-secondary" href="{% url 'vendor_stores' %}">Cancel</a>
+</form>
+
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "ecommerce/base.html" %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<h2>Products</h2>
+
+{# Optional vendor/store selection flow (only shows if your view provides vendors/stores) #}
+{% if vendors %}
+    <h3>Choose a Vendor</h3>
+    <ul>
+        {% for v in vendors %}
+            <li>
+                <a href="/products/?vendor={{ v.id }}">{{ v.username }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if selected_vendor %}
+    <p><strong>Vendor:</strong> {{ selected_vendor.username }}</p>
+{% endif %}
+
+{% if stores %}
+    <h3>Choose a Store</h3>
+    <ul>
+        {% for s in stores %}
+            <li>
+                <a href="/products/?vendor={{ selected_vendor.id }}&store={{ s.id }}">{{ s.name }}</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if selected_store %}
+    <p><strong>Store:</strong> {{ selected_store.name }}</p>
+{% endif %}
+
+{% if products %}
+<ul>
+    {% for product in products %}
+    <li>
+        <strong>{{ product.name }}</strong><br>
+        {{ product.description }}<br>
+        ${{ product.price }}<br><br>
+
+        {% if is_buyer %}
+            <form method="post" action="/add-to-cart/">
+                {% csrf_token %}
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <input type="number" name="quantity" value="1" min="1">
+                <button type="submit">Add to cart</button>
+            </form>
+        {% endif %}
+    </li>
+    <br>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No products available.</p>
+{% endif %}
+
+{% if is_buyer %}
+<p><a href="/cart/">View cart</a></p>
+{% endif %}
+{% endblock %}

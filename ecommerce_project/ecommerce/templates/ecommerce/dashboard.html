@@ -1,0 +1,38 @@
+{% extends "ecommerce/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Dashboard</h2>
+
+{% if user.is_authenticated %}
+    {% with has_role=False %}
+        {% for g in user.groups.all %}
+
+            {% if g.name == "Vendors" %}
+                {% with has_role=True %}
+                    <p><a href="/vendor/">Go to Vendor Panel</a></p>
+                    <p><a href="/vendor/stores/">My Stores</a></p>
+                    <p><a href="/vendor/store/new/">Create Store</a></p>
+                {% endwith %}
+            {% endif %}
+
+            {% if g.name == "Buyers" %}
+                {% with has_role=True %}
+                    <p><a href="/products/">Browse Products</a></p>
+                    <p><a href="/cart/">View Cart</a></p>
+                    <p><a href="/review/">Leave Review</a></p>
+                {% endwith %}
+            {% endif %}
+
+        {% endfor %}
+
+        {% if not user.groups.all %}
+            <p>You do not have a role assigned.</p>
+        {% endif %}
+    {% endwith %}
+{% else %}
+    <p>Please log in.</p>
+{% endif %}
+
+{% endblock %}

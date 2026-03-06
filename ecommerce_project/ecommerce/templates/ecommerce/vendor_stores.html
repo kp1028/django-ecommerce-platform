@@ -1,0 +1,27 @@
+{% extends "ecommerce/base.html" %}
+
+{% block title %}My Stores{% endblock %}
+
+{% block content %}
+<h2>My Stores</h2>
+
+<p><a href="{% url 'create_store' %}">Create Store</a></p>
+
+{% if stores %}
+<ul>
+    {% for store in stores %}
+    <li>
+        <strong>{{ store.name }}</strong><br>
+        {{ store.description }}<br>
+        <a href="{% url 'vendor_store_detail' store.id %}">Manage</a>
+        | <a href="{% url 'edit_store' store.id %}">Edit</a>
+        | <a href="{% url 'delete_store' store.id %}">Delete</a>
+    </li>
+    <br>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No stores yet.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "ecommerce/base.html" %}
+
+{% block title %}Cart{% endblock %}
+
+{% block content %}
+<h2>Your Cart</h2>
+
+{% if cart_items %}
+    <ul>
+        {# Works if cart_items is [(product, qty), ...] #}
+        {% for product, qty in cart_items %}
+            <li>{{ product.name }} — Quantity: {{ qty }}</li>
+        {% endfor %}
+    </ul>
+
+    <form method="post" action="/clear-cart/">
+        {% csrf_token %}
+        <button type="submit">Clear cart</button>
+    </form>
+
+    <p>
+        <a href="/checkout/">Go to checkout</a>
+    </p>
+{% else %}
+    <p>Your cart is empty.</p>
+{% endif %}
+
+<p>
+    <a href="/products/">Back to products</a>
+</p>
+{% endblock %}

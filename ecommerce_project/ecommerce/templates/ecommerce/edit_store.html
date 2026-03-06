@@ -1,0 +1,29 @@
+{% extends "ecommerce/base.html" %}
+
+{% block title %}Edit Store{% endblock %}
+
+{% block content %}
+<h2>Edit Store</h2>
+
+{% if message %}
+<p>{{ message }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label">Store Name</label>
+        <input class="form-control" type="text" name="name" value="{{ store.name }}">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" name="description" rows="4">{{ store.description }}</textarea>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" href="{% url 'vendor_stores' %}">Cancel</a>
+</form>
+
+{% endblock %}

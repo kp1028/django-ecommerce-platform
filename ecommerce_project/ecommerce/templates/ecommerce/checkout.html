@@ -1,0 +1,25 @@
+{% extends "ecommerce/base.html" %}
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h2>Checkout</h2>
+
+{% if cart_items %}
+    <ul>
+    {% for name, qty, price, line_total in cart_items %}
+        <li>{{ name }} — Qty: {{ qty }} — ${{ line_total }}</li>
+    {% endfor %}
+    </ul>
+
+    <p><strong>Total: ${{ total }}</strong></p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirm Checkout</button>
+    </form>
+{% else %}
+    <p>Your cart is empty.</p>
+{% endif %}
+
+<p><a href="/cart/">Back to cart</a></p>
+{% endblock %}

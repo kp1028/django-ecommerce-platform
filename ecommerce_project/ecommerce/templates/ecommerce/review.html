@@ -1,0 +1,55 @@
+{% extends "ecommerce/base.html" %}
+{% block title %}Leave Review{% endblock %}
+
+{% block content %}
+<h2>Leave a Review</h2>
+
+{% if message %}
+<p>{{ message }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Product:</label><br>
+    <select name="product_id" required>
+        <option value="">-- Select a product --</option>
+        {% for p in products %}
+            <option value="{{ p.id }}">{{ p.name }}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label>Rating (1-5):</label><br>
+    <input type="number" name="rating" min="1" max="5" required><br><br>
+
+    <label>Comment:</label><br>
+    <textarea name="comment"></textarea><br><br>
+
+    <button type="submit">Submit Review</button>
+</form>
+
+<hr>
+
+<h3>All Reviews</h3>
+
+{% if reviews %}
+    <ul>
+    {% for review in reviews %}
+        <li>
+            <strong>{{ review.item_name }}</strong>
+            (Rating: {{ review.rating }}/5)
+            {% if review.is_verified %}
+                <span style="color: green;">✔ Verified</span>
+            {% else %}
+                <span style="color: gray;">Unverified</span>
+            {% endif %}
+            <br>
+            {{ review.comment }}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No reviews yet.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,6 @@
+- Users can register and log in
+- Users choose Buyer or Vendor
+- Buyers can add items to cart
+- Vendors can access vendor dashboard
+- Cart data stored in session
+- Passwords handled securely by Django

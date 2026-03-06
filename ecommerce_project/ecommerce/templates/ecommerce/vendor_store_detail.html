@@ -1,0 +1,43 @@
+{% extends "ecommerce/base.html" %}
+
+{% block title %}Manage Store{% endblock %}
+
+{% block content %}
+<h2>{{ store.name }}</h2>
+
+<p>{{ store.description }}</p>
+
+<p>
+    <a href="{% url 'create_product' store.id %}">Add Product</a>
+    | <a href="{% url 'vendor_stores' %}">Back to Stores</a>
+</p>
+
+{% if products %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.description }}</td>
+            <td>${{ product.price }}</td>
+            <td>
+                <a href="{% url 'edit_product' product.id %}">Edit</a>
+                | <a href="{% url 'delete_product' product.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No products yet.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "ecommerce/base.html" %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+<h2>Add Product to {{ store.name }}</h2>
+
+{% if message %}
+<p style="color: red;">{{ message }}</p>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Product Name:</label><br>
+    <input type="text" name="name"><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description"></textarea><br><br>
+
+    <label>Price:</label><br>
+    <input type="text" name="price"><br><br>
+
+    <button type="submit">Add Product</button>
+</form>
+
+{% endblock %}
